@@ -1,0 +1,20 @@
+# AI Hardware Design Template
+
+> A phase-gated process for designing electronics hardware and PCBs with an AI coding agent (Claude Code) and KiCad: gated checklist from intake to rev close-out, the lessons behind every rule, agent working rules, document templates, a KiCad board skeleton, fab profiles. Tools come from the kicad-design-automation repo (submodule at tools/). Docs CC BY 4.0, code MIT.
+
+Start a project: clone with submodules, re-init git, re-attach tools/ (README "Start a new project"), then work through CHECKLIST.md phase by phase. Core ideas: a plaintext schematic is the connectivity source of truth and is diffed pin for pin against KiCad; every datasheet number is cited; decisions are numbered and approved by a person; lab notes separate measured from agent-suggested; releases are gated on ERC/DRC/parity and a git tag.
+
+## Docs
+
+- [README](README.md): what's here, how to start a project, layout
+- [CHECKLIST.md](CHECKLIST.md): phase-by-phase checklist with gates (scope, schematic, layout, release, bring-up, close-out)
+- [LEARNINGS.md](LEARNINGS.md): what went wrong on real boards and the rule each lesson became (collaboration, process, tools, hardware)
+- [CLAUDE.md](CLAUDE.md): working rules for an AI agent in a hardware repo
+- [docs/templates/](docs/templates/): scope and decisions, plaintext schematic, layout guide, bring-up plan, handoff README, lessons
+- [docs/reference/](docs/reference/): part-selection theory (protection, crystals, LDO vs buck, reference buffers, ESD), KiCad MCP server setup and working method
+- [fab/](fab/): JLCPCB 4- and 6-layer published limits with sources and dates
+
+## Optional
+
+- [kicad-design-automation](https://github.com/NielsonZoltan/kicad-design-automation): the tools (netlist diff, part search, placement/routing, crosstalk and plane checks, impedance, gated release)
+- [sim/examples/](sim/examples/): KiCad ngspice stability simulation of a reference buffer into large ceramic caps

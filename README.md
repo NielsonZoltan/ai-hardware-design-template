@@ -1,6 +1,8 @@
-# Hardware Project Template
+# AI Hardware Design Template
 
-Starting kit for a new hardware project: repo layout, document templates, a phase-gated checklist, and the working rules for doing the design with an AI agent (Claude Code). Distilled from the motor-control / Series-M projects (2026-10 to 2026-11).
+A phase-gated process for designing **electronics hardware and PCBs with an AI coding agent** (Claude Code) and **KiCad**: a gated checklist from intake to rev close-out, the lessons behind every rule, agent working rules (`CLAUDE.md`), document templates (scope and numbered decisions, plaintext schematic, layout guide, bring-up plan, lab notebook, lessons), a KiCad board skeleton, fab profiles, and the [kicad-design-automation](https://github.com/NielsonZoltan/kicad-design-automation) tools as a submodule. Distilled from real boards (motor-control and STM32 / TMS570 / C2000 MCU designs, 4- and 6-layer, BGA) designed this way in 2026.
+
+Use it to start a new board, or read `CHECKLIST.md` and `LEARNINGS.md` for what goes wrong when an agent helps design hardware and how each failure became a check.
 
 Many lessons and tool notes come from a product series that isn't public yet. Its names appear as codenames (`Series-M`, `Series-Infra`, `Board-M-<MCU>`), and a few product-specific passages read `[redacted R-nn: reason]`; the originals are kept privately (`tools/redact.py`) and come back if the series is released.
 
@@ -18,9 +20,9 @@ Many lessons and tool notes come from a product series that isn't public yet. It
 
 1. **Copy this template** to a new repo named `<Part-or-Product>-<Purpose>` (e.g. `Board-M-TMS570LS3137`), without its history, and re-attach the tools:
    ```
-   git clone --recurse-submodules https://github.com/NielsonZoltan/HW-Project-Template <New-Repo>
+   git clone --recurse-submodules https://github.com/NielsonZoltan/ai-hardware-design-template <New-Repo>
    cd <New-Repo> && rm -rf .git && git init
-   rm -rf tools && git submodule add https://github.com/NielsonZoltan/HW-Tools tools && git submodule update --init --recursive
+   rm -rf tools && git submodule add https://github.com/NielsonZoltan/kicad-design-automation tools && git submodule update --init --recursive
    ```
    First commit, then push to a **private** repo (vendor footprints usually forbid redistribution). Pin the tools at a checkpoint by checking `tools/` out at a commit or tag; bump them at phase starts, not mid hand pass.
 2. **Keep it off OneDrive/Dropbox.** Sync clients fight with KiCad lock files and `.git`. OneDrive holds datasheets and released outputs only.
@@ -45,9 +47,9 @@ Many lessons and tool notes come from a product series that isn't public yet. It
 | `firmware/` | Bring-up and test firmware: the self-test pattern, debugger and scope lessons |
 | `sim/examples/` | KiCad-ngspice simulation methods (e.g. buffer stability into big ceramic caps) |
 | `fab/` | **Fab profiles: the fab's published limits** (JLCPCB 4- and 6-layer), with sources and dates. Master copy; a board picks one in `board.toml [fab] profile` and sets its own rules with margin against it. See `fab/README.md` |
-| `tools/` | **[HW-Tools](https://github.com/NielsonZoltan/HW-Tools) as a git submodule**: the board-parameterized scripts (`python tools/<tool>.py --board hardware/BOARD`, config in `board.toml`). Catalog and versions in `tools/README.md`, per-tool reference and verification status in `tools/TOOLS.md`. Includes the LumenPnP stand / tray browser tool at `tools/pnp_stand/` |
+| `tools/` | **[kicad-design-automation](https://github.com/NielsonZoltan/kicad-design-automation) as a git submodule**: the board-parameterized scripts (`python tools/<tool>.py --board hardware/BOARD`, config in `board.toml`). Catalog and versions in `tools/README.md`, per-tool reference and verification status in `tools/TOOLS.md`. Includes the LumenPnP stand / tray browser tool at `tools/pnp_stand/` |
 
-The tools (now [HW-Tools](https://github.com/NielsonZoltan/HW-Tools)) were taken from Series-Infra and the motor-control repos starting 2026-11-13; each file says where it came from. When a project improves a generic tool, bring the change back to HW-Tools with its regression evidence (`tools/CONTRIBUTING.md`).
+The tools (now [kicad-design-automation](https://github.com/NielsonZoltan/kicad-design-automation)) were taken from Series-Infra and the motor-control repos starting 2026-11-13; each file says where it came from. When a project improves a generic tool, bring the change back to kicad-design-automation with its regression evidence (`tools/CONTRIBUTING.md`).
 
 ## Documents each board gets
 

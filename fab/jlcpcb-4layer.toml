@@ -1,5 +1,5 @@
 # JLCPCB 4-layer FR-4: the fab's published limits, nothing of ours. A board or series rule set picks its own values
-# (with margin) and checks them against this file. Master copy: HW-Project-Template/fab/ (copies elsewhere, e.g.
+# (with margin) and checks them against this file. Master copy: ai-hardware-design-template/fab/ (copies elsewhere, e.g.
 # Series-Infra templates/fab/, are refreshed from here; never edit a copy).
 #
 # Values are minimums at the standard price unless a key says otherwise. mm unless noted.

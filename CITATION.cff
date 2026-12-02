@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this process or its documents, please cite it as below."
+title: "AI Hardware Design Template"
+abstract: "A phase-gated process for designing electronics hardware and PCBs with an AI coding agent and KiCad: checklist with gates, lessons behind each rule, agent working rules, document templates, KiCad board skeleton, fab profiles."
+type: software
+authors:
+  - name: "Nielson Zoltan"
+repository-code: "https://github.com/NielsonZoltan/ai-hardware-design-template"
+license: [CC-BY-4.0, MIT]
+keywords: [hardware-design, pcb-design, kicad, ai-agents, claude-code, design-process, electronics, checklist]
+date-released: "2026-12-02"

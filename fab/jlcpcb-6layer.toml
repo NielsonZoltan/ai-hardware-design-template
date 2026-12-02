@@ -1,5 +1,5 @@
 # JLCPCB 6-layer FR-4: the fab's published limits, nothing of ours. See jlcpcb-4layer.toml for how these files are
-# used. Master copy: HW-Project-Template/fab/.
+# used. Master copy: ai-hardware-design-template/fab/.
 #
 # JLCPCB publishes no separate 6-layer table: the multilayer values on the capabilities page apply to 4 and 6 layers
 # alike. What changes at 6+ layers is listed under [differences]. Where JLCPCB's own pages disagree, the capabilities
