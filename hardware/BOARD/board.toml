@@ -1,0 +1,155 @@
+# Board config read by tools/*.py (--board hardware/<BOARD>). Paths are relative to this file.
+[board]
+name = "<BOARD>"
+kicad_name = "<board>"          # <kicad_name>.kicad_pro / .kicad_sch / .kicad_pcb
+rev = 1
+decision_prefix = "XX"
+
+[paths]
+plaintext = "docs/<BOARD> - Plaintext Schematic.md"
+mpn = "docs/<board>_mpn.csv"
+pinlist = "docs/<ic>_pinlist.csv"
+
+[fab]
+# The fab process this board is built on: a profile in fab/ (the fab's published limits). The board's own rules
+# (board setup minima, net classes, .kicad_dru) are chosen from the scope with margin and must stay inside it.
+profile = "jlcpcb-4layer"      # or "jlcpcb-6layer"
+
+[pcb]
+layers = 4
+# design rules come from <kicad_name>.kicad_dru, not from here
+
+# ---- PCB tools (tools/TOOLS.md "PCB tools"). Uncomment and fill in; the values below are examples from the
+# ---- TMS570 Series-M board (46 mm square, 4 layers GND / sig / sig / GND). TOML inline tables can't span lines.
+# size = [46.0, 46.0]            # outline w x h, mm (or side = 46.0 for a square); pcb_from_netlist
+# origin = [100.0, 100.0]        # outline top-left corner, mm
+# gnd_pours = ["F.Cu", "B.Cu"]   # place --clear: GND pour layers
+# fixed_refs = ["J1", "J2", "H1", "H2"]   # never moved by place / fixup (connectors, mounting holes); place them by hand
+# through_refs = ["J1"]          # optional (default fixed_refs): plated-through parts, no fan-out via (fanout, route_inner)
+# main_group = "U1|C10[1-9]|C11[0-2]"     # regex: the main IC + its pin caps, moved as one rigid group (place, fixup)
+# copper_edge_clearance = 0.5    # optional: re-applied to the .kicad_pro after scripted saves (castellated boards: 0)
+# edge_refs = ["J501", "J502", "J503", "J504"]   # castellated boards only: edge rows Left, Bottom, Right, Top
+#
+# [pcb.decoupling]               # pcb_from_netlist: each rail's caps at the main IC's pins (ascending pins, caps in ref order)
+# rails = { "+1V2" = "C101-C112", "+3V3" = "C115-C121" }
+# skip_pins = []                 # supply-net pins that get no cap (e.g. an NC pin tied to +3V3)
+#
+# [pcb.place]                    # place.py (annealing: rough regions only)
+# via_room = 0.45                # mm added to every courtyard side
+# fanout = 3.15                  # mm kept free in front of the main IC's pin rows
+# edge_margin = 0.5
+# net_weights = { "VIN" = 0.6, "+3V3" = 0.4 }
+# prefix_weights = { "JTAG" = 2.0 }
+# pairs = [                      # Layout Guide "X next to Y" rules: [part A, part B, net, weight]
+#   ["C104", "U102", "VIN", 12], ["L101", "U102", "Net-(U102-SW)", 10],
+# ]
+# [pcb.place.groups]             # function groups: members pulled toward the first part
+# buck = ["U102", "C104-C107", "L101"]
+#
+# [pcb.netclasses]               # fanout track widths; route_inner net classes
+# VIN = { width = 0.6, nets = ["VIN"] }
+#
+# [pcb.rules]                    # optional overrides; default: the board's Default net class (.kicad_pro)
+# neck_width = 0.10              # fanout: escape stub between fine-pitch pins
+# edge_keepout = 0.5             # fanout / stitch: copper-free band at the board edge for script-placed copper
+#
+# [pcb.fanout]                   # fanout.py, BGA main IC only
+# bga_via = 0.45                 # dog-bone via diameter / drill, mm
+# bga_drill = 0.2
+# centre_gap = []                # nets that dog-bone toward the package centre-line gap
+#
+# [pcb.currents]                 # current_check.py: amps per power net (cite the datasheet max, else say "estimate")
+# VIN = { amps = 0.7, from = "J1", note = "estimate" }
+# "+3V3" = { amps = 0.3, from = "U101", to = "U1", note = "<datasheet number, table>" }
+#
+# [pcb.fixup]                    # fixup_placement.py: priority-ordered fix-up of the critical parts after place.py
+# tight = 0.1                    # mm courtyard margin for the plan's parts (others keep [pcb.place] via_room)
+# step = 0.25                    # search grid, mm
+# r_max = 14.0                   # search radius around the partners, mm
+# reseat_r_max = 25.0            # evicted parts: search radius
+# anchors = ["U102", "U101", "J401"]      # stay where the placer put them
+# band_ok = ["R211", "C243"]     # small parts on one main-IC pin, allowed in the fan-out band
+# [[pcb.fixup.plan]]             # one row per part, Layout Guide priority order (hot loop first)
+# ref = "C104"
+# terms = [{ net = "VIN", to = "U102" }, { net = "GND", to = "U102" }]   # nearest pads of net on this part and `to`
+# [[pcb.fixup.plan]]
+# ref = "R211"
+# terms = [{ net = "Net-(U201A-OSCIN)", to = "U201", pin = "18" }, { net = "Net-(Y201-OUT)", to = "Y201", w = 1 }]
+# [[pcb.fixup.plan]]
+# ref = "SW201"
+# terms = [{ net = "nRST", to = "C243", w = 0.2 }]
+# r_max = 30.0
+# tight = false                  # keep via room
+#
+# [[pcb.checks]]                 # layout_score.py: one row per release-checklist distance (Layout Guide Section 6)
+# name = "C104-U102 VIN"         # nearest pads of `net` on a and b, pad to pad
+# a = "C104"
+# b = "U102"
+# net = "VIN"
+# max_mm = 3
+# [[pcb.checks]]                 # keep apart (no max_mm): footprint centres, or nearest pads of `net` if given
+# name = "SW-Y201"
+# a = "L101"
+# b = "Y201"
+# min_mm = 10
+#
+# [pcb.stitch]                   # stitch.py
+# pitch = 1.5                    # mm between GND vias
+# tab_zone = 3.5                 # mm (x + y) from each corner kept free for panel tabs (0: no corner tabs)
+#
+# [pcb.fiducials]
+# corners = ["TR", "BL", "BR"]   # FID1..FID3
+#
+# [pcb.panel]                    # panel.py: 1 x 1 panel with routed frame, corner tabs, mouse bites
+# frame = 5.0
+# channel = 2.0
+# tab = 2.0
+# bites = 3
+# bite_d = 0.5
+# bite_out = 0.1
+# keepout = 2.3
+# tool_d = 1.65
+# fid_offset = 12.0
+
+# ---- Schematic, BOM and bring-up tools (tools/TOOLS.md). Uncomment as needed.
+# [bom]
+# board_only = ["Castellated"]   # footprint substrings that are board features, not parts (bom_reels, gen_sheet)
+# [mpn]
+# csv = "docs/<board>_mpn.csv"
+# skip_refs = ["H"]              # ref prefixes apply_mpn skips (mounting holes, connectors you buy separately)
+# [labels]
+# external_nets = []             # nets that leave the board (color_labels: RED); or external_csv / external_col
+# not_external = []             # names in external_csv that do NOT leave this board
+# [bringup]
+# steps = "docs/bringup_steps.csv"   # bringup_sheet.py: printable checklist; see its docstring for power, gpio_nets, adc_nets
+#
+# ---- Post-route checks and maps (check_all, proximity_check, prox_map, ref_check, weak_map). Example values.
+# [checks]                       # check_all.py: everything after a save, in parallel; --maps = maps only
+# plaintext = "docs/BOARD - Plaintext Schematic.md"   # netlist diff (relative to this file)
+# maps = "layout_study/maps"     # output folder for maps and reports
+# rings = []                     # shield-frame refs for ring_map.py, e.g. ["SH1"]
+# current_args = []              # extra current_check.py args, e.g. ["--inner-oz", "1"]
+#
+# [pcb.ref_check]                # ref_check.py: fast-net length with solid plane on its reference layer
+# nets = ["ETH_", "QSPI"]        # net-name prefixes
+# pairs = { L2 = "L1", L3 = "L4" }   # signal layer -> reference layer (L1..Ln = copper stack order)
+# side = 0.2                     # mm either side of the trace that must also be covered
+# net = "GND"
+#
+# [pcb.proximity]                # proximity_check.py / prox_map.py: crosstalk as a post-route study, never DRC rules
+# bga_ref = "U1"                 # rules with skip_bga ignore this part's outline + 0.3 mm
+# shield_net = "GND"             # fill of this net on a layer between victim and aggressor shields an 'any'-layer pair
+# [pcb.proximity.groups]         # regexes on the bare net name; "!NAME" = every net NOT in group NAME
+# SW = '^(SW_.*)$'
+# ANALOG = '^(ADC_.*|VREF.*)$'
+# [[pcb.proximity.rules]]
+# id = "P1"
+# title = "Analog near a switch node"
+# victims = "ANALOG"
+# aggressors = "SW"
+# layers = "any"                 # any / same / same+adj / "L2>L3"
+# gap = 1.0                      # mm: closer than this counts
+# min = 0.0                      # mm of coupled length before it's a hit
+# skip_bga = false
+# exempt = []                    # [["VICTIM", "AGGRESSOR"], ...] pairs accepted (record who and when in a comment)
+# source = "Layout Guide section / datasheet citation for the numbers"

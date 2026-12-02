@@ -1,0 +1,70 @@
+# JLCPCB 6-layer FR-4: the fab's published limits, nothing of ours. See jlcpcb-4layer.toml for how these files are
+# used. Master copy: HW-Project-Template/fab/.
+#
+# JLCPCB publishes no separate 6-layer table: the multilayer values on the capabilities page apply to 4 and 6 layers
+# alike. What changes at 6+ layers is listed under [differences]. Where JLCPCB's own pages disagree, the capabilities
+# page is used and the conflict is recorded under [conflicts].
+
+[profile]
+name = "JLCPCB 6-layer"
+layers = 6
+build = "1.6 mm FR-4, 1 oz outer / 0.5 oz inner (inner 0.5 oz is JLCPCB's default; 1 / 2 oz optional)"
+read = "2026-11-23"
+sources = [
+  "https://jlcpcb.com/capabilities/pcb-capabilities (undated; footer (c) 2026)",
+  "https://jlcpcb.com/help/article/pcb-via-covering (updated 2026-11-10)",
+  "https://jlcpcb.com/help/article/BGA-Design-Guidelines---PCB-Layout-Recommendations-for-BGA-packages (updated 2026-09-09)",
+  "https://jlcpcb.com/pcb-fabrication/fr4-pcb (undated)",
+]
+
+[limits]                      # same multilayer numbers as 4 layers
+track = 0.09                  # 3.5 mil (the page says 0.09, not 0.0889); 0.076 (3 mil) for a few BGA fan-out traces
+space = 0.09
+pad_to_track = 0.10           # 0.09 at BGA pads on multilayer
+smd_pad_to_pad = 0.15
+same_net_spacing = 0.25
+via_hole = 0.15
+via_diameter = 0.25
+via_hole_preferred = 0.20
+via_no_surcharge = "hole >= 0.3, or hole 0.2/0.25 with via diameter >= 0.45 (0.1/0.15 holes always cost more); not layer-specific"
+via_no_surcharge_diameter_at_0_20 = 0.45
+annular_pth = 0.15
+annular_pth_recommended = 0.20
+via_hole_to_track = 0.20
+pth_hole_to_track = 0.28
+inner_via_hole_to_copper = 0.20
+inner_pth_hole_to_copper = 0.30
+via_hole_to_hole = 0.20
+pad_hole_to_hole = 0.45
+pth_drill = 0.15
+npth_drill = 0.50
+plated_slot = 0.35
+edge_routed = 0.20
+silk_text = 1.00
+silk_line = 0.15
+silk_to_pad = 0.15
+mask_web = 0.10
+bga_pad = 0.20
+castellated_hole = 0.50
+castellated_hole_to_hole = 0.50
+castellated_hole_to_edge = 1.00
+castellated_board_min = "10 x 10 mm, >= 0.6 mm thick"
+
+[finish]
+options = ["ENIG", "OSP"]     # HASL not offered at 6+ layers (capabilities page)
+plated_edges = "ENIG only (HASL refused)"
+
+[differences]                 # vs 4 layers
+via_in_pad = "Default at 6+ layers: epoxy or copper filled + capped (POFV), via 0.15-0.55 mm; resin filling free at 6+ layers. Recommended filled via-in-pad: 0.15 hole / 0.25 via, pad >= 0.35"
+hasl = "not offered"
+max_size = "656 x 586 mm (>= 0.8 mm thick)"
+
+[conflicts]                   # JLCPCB pages disagree; capabilities page used above
+hasl_6_layer = "capabilities: excluded; fr4-pcb page: listed without restriction"
+track_2oz = "capabilities: 0.15/0.15; fr4-pcb page: 0.16/0.20"
+thickness = "capabilities: 0.4-4.5 mm; fr4-pcb page: 0.2-3.2 mm"
+max_size = "capabilities: 656 x 586; fr4-pcb page: 670 x 600"
+
+[not_found]
+items = ["default 6-layer stack-up / whether a JLC06161H-xxxx stack-up is mandatory", "ENIG price", "default via tenting",
+         "6-layer price or lead-time breaks", "separate inner vs outer track limits", "6-layer BGA fan-out table"]

@@ -1,0 +1,22 @@
+(version 1)
+# Custom design rules. new_board.py renames this file to <kicad_name>.kicad_dru. It starts EMPTY on purpose:
+# the rules come from this board's requirements (scope doc Section 1, within the fab profile named in board.toml [fab], fab/<profile>.toml), written in Phase 1/3
+# (CHECKLIST.md). Scripts read rules from here and the board setup; they never hard-code them.
+#
+# Typical rules, uncomment and set from the requirements:
+#
+# Copper to board edge (fab capability). Castellated boards: board setup copper-to-edge = 0 and exclude the
+# castellation footprints here, because pcbnew's save resets the setup value.
+#(rule "edge clearance"
+#  (condition "!A.memberOfFootprint('J50*') && !B.memberOfFootprint('J50*')")
+#  (constraint edge_clearance (min 0.5mm)))
+#
+# Switch node keep-away for analog nets (Layout Guide Section 4).
+#(rule "analog away from SW"
+#  (condition "A.NetName == 'SW' && B.NetClass == 'ANALOG'")
+#  (constraint clearance (min 1.2mm)))
+#
+# High-voltage spacing (power boards): from the working voltage and the safety standard named in the scope doc.
+#(rule "HV clearance"
+#  (condition "A.NetClass == 'HV' && B.NetClass != 'HV'")
+#  (constraint clearance (min 2.5mm)))

@@ -1,0 +1,51 @@
+# KiCad: backups, caches, locks, per-user state
+*-backups/
+_autosave-*
+*.lck
+~*.lck
+fp-info-cache
+*.kicad_prl
+*.bak
+*.bck
+*-bak
+\#auto_saved_files#
+
+# Generated outputs (regenerate from source; release copies go to OneDrive)
+hardware/**/outputs/
+*.zip
+
+# Python / tools
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# Simulation: vendor models are copyrighted (fetched by the run script); raw outputs regenerate
+hardware/**/sim/models/
+hardware/**/sim/out/
+
+# KiCad 10 local history
+.history/
+.history_trim/
+.history_old/
+
+# Freerouting scratch files (DSN/SES are regenerated)
+hardware/**/freeroute/
+
+# JLC production-file downloads (large, theirs)
+hardware/*/panel/*_Fab_*/
+
+# saved chat transcripts
+/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt
+
+# scratch
+tools/__pycache__/
+
+# Datasheet PDFs and their text extracts (vendor copyright; index in docs/datasheets/README.md)
+docs/datasheets/*.pdf
+docs/datasheets/md/

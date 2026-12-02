@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "PROJ")(type "KiCad")(uri "${KIPRJMOD}/../../lib/symbols/PROJ.kicad_sym")(options "")(descr "Project library, built by tools/build_lib.py"))
+)
