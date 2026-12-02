@@ -56,6 +56,7 @@ What the motor-control / Series-M projects (2026-10 to 2026-11) taught that appl
 | P21 | Board-M-STM32N6 (2026-12-01): parts marked DNP only in the plaintext doc or the Value field were still in the release BOM and position file; KiCad only drops a part whose symbol has the `(dnp yes)` flag | DNP is the symbol flag, nothing else. `sync_sheet.py` sets it from DNP doc rows; check the flags against the doc's DNP list before `release.py` |
 | P22 | Board-M-STM32N6 (2026-12-01): USB was routed on L5/L3 at 0.15 mm, not on the layers the width was computed for; a field-solver check came out ~75 Ω against 90 Ω ± 15 % | Re-check impedance after routing, on the layers the traces actually use (`tools/impedance.py`), and fix the width before release |
 | P23 | Board-M-STM32N6 (2026-11): re-running the pin-mux solver after a small change reshuffled interchangeable nets on pins the schematic already used | Once the schematic exists, freeze placed nets to their pins; only new or spare nets may move |
+| P24 | Board-M-STM32N6 (2026-12-02): the fab's help text said a 0.2 mm via hole is free with a 0.45 mm diameter; the quote form has no such option, and any min via hole below 0.3 mm added ~$51 (via fee + forced Kelvin test + plugged vias) | Take surcharge thresholds from the fab's quote form (try the options, note the price and date), not its help text |
 
 ## 3. Tools
 

@@ -26,8 +26,10 @@ same_net_spacing = 0.25
 via_hole = 0.15
 via_diameter = 0.25
 via_hole_preferred = 0.20
-via_no_surcharge = "hole >= 0.3, or hole 0.2/0.25 with via diameter >= 0.45 (0.1/0.15 holes always cost more); not layer-specific"
-via_no_surcharge_diameter_at_0_20 = 0.45
+via_no_surcharge = "hole >= 0.3 with via diameter >= 0.4; not layer-specific"
+# Any 'Min via hole size' below 0.3 on the order form adds the via fee and forces 4-wire Kelvin test and
+# plugged vias (~$51 on a 6-layer quote, 2026-12-02), whatever the via diameter. The help text's 'hole 0.2 is
+# free with via diameter >= 0.45' does not match the form: it has no such option. Trust the quote form.
 annular_pth = 0.15
 annular_pth_recommended = 0.20
 via_hole_to_track = 0.20

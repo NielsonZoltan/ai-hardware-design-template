@@ -55,7 +55,7 @@ layers = 4
 #
 # [pcb.fanout]                   # fanout.py, BGA main IC only
 # bga_via = 0.45                 # dog-bone via diameter / drill, mm
-# bga_drill = 0.2
+# bga_drill = 0.3                # JLCPCB: any via hole < 0.3 costs extra (fab/jlcpcb-*.toml)
 # centre_gap = []                # nets that dog-bone toward the package centre-line gap
 #
 # [pcb.currents]                 # current_check.py: amps per power net (cite the datasheet max, else say "estimate")

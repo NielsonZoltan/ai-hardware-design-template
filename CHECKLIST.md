@@ -32,7 +32,7 @@ Copy this file into the new repo and tick items as you go. Each phase ends with 
 
 - [ ] Scope doc written from `docs/templates/Scope and Decisions.md`: boundary (what's on this board, what isn't, and why)
 - [ ] Requirements with numbers: input range, rails and currents, ambient, interfaces, size, layer count
-- [ ] Fab and assembly requirements chosen and recorded (scope doc Section 1, link + date of the fab's capability page): layer count, min track/space, via sizes, copper-to-edge, special processes (castellation, impedance, finish), max voltage between nets. These become the board setup and `.kicad_dru` rules in Phase 3; nothing about them is pre-set in the template
+- [ ] Fab and assembly requirements chosen and recorded (scope doc Section 1, link + date of the fab's capability page): layer count, min track/space, via sizes, copper-to-edge, special processes (castellation, impedance, finish), max voltage between nets. Price thresholds (via hole, track/space) come from trying the options on the fab's quote form, not its help text (LEARNINGS P24). These become the board setup and `.kicad_dru` rules in Phase 3; nothing about them is pre-set in the template
 - [ ] 🤖 **Datasheet pass before any circuit reuse**, for each key IC: supply sequencing, slew/ramp limits, supervisor/reset requirement, minimum load, clock input type and limits, **ROM bootloader clock assumptions**, boot strapping, analog reference, debug pins. Facts go in a Datasheet Facts doc with section citations
 - [ ] Pin list CSV built from the datasheet, every package pin appears exactly once (check against the pinout figure)
 - [ ] Decisions numbered `XX-01…` with status (Proposed / Approved / Superseded), date and who approved ⚑
