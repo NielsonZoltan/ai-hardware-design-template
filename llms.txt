@@ -2,7 +2,7 @@
 
 > A phase-gated process for designing electronics hardware and PCBs with an AI coding agent (Claude Code) and KiCad: gated checklist from intake to rev close-out, the lessons behind every rule, agent working rules, document templates, a KiCad board skeleton, fab profiles. Tools come from the kicad-design-automation repo (submodule at tools/). Docs CC BY 4.0, code MIT.
 
-Start a project: clone with submodules, re-init git, re-attach tools/ (README "Start a new project"), then work through CHECKLIST.md phase by phase. Core ideas: a plaintext schematic is the connectivity source of truth and is diffed pin for pin against KiCad; every datasheet number is cited; decisions are numbered and approved by a person; lab notes separate measured from agent-suggested; releases are gated on ERC/DRC/parity and a git tag.
+Start a project: GitHub "Use this template" (it is a template repo), clone with --recurse-submodules, `python tools/template_diff.py init` (README "Start a new project"; later template fixes come in with template_diff.py), then work through CHECKLIST.md phase by phase. Core ideas: a plaintext schematic is the connectivity source of truth and is diffed pin for pin against KiCad; every datasheet number is cited; decisions are numbered and approved by a person; lab notes separate measured from agent-suggested; releases are gated on ERC/DRC/parity and a git tag.
 
 ## Docs
 

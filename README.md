@@ -18,13 +18,16 @@ Many lessons and tool notes come from a product series that isn't public yet. It
 
 ## Start a new project
 
-1. **Copy this template** to a new repo named `<Part-or-Product>-<Purpose>` (e.g. `Board-M-TMS570LS3137`), without its history, and re-attach the tools:
+1. **Make the repo:** click **Use this template** at the top of this page (or `gh repo create <owner>/<New-Repo> --private --template NielsonZoltan/ai-hardware-design-template`). Name it `<Part-or-Product>-<Purpose>` (e.g. `Board-M-TMS570LS3137`) and make it **private** (vendor footprints usually forbid redistribution). You get one fresh commit; `tools/` stays pinned to the same kicad-design-automation commit as here.
    ```
-   git clone --recurse-submodules https://github.com/NielsonZoltan/ai-hardware-design-template <New-Repo>
-   cd <New-Repo> && rm -rf .git && git init
-   rm -rf tools && git submodule add https://github.com/NielsonZoltan/kicad-design-automation tools && git submodule update --init --recursive
+   git clone --recurse-submodules https://github.com/<owner>/<New-Repo>
+   cd <New-Repo> && python tools/template_diff.py init     # records which template commit you started from
+   git add template.toml && git commit -m "template.toml: start commit" && git push
    ```
-   First commit, then push to a **private** repo (vendor footprints usually forbid redistribution). Pin the tools at a checkpoint by checking `tools/` out at a commit or tag; bump them at phase starts, not mid hand pass.
+   Later, `python tools/template_diff.py` lists what changed in the template since (new lessons, checklist items, fab profiles): files you haven't touched can be copied with `--take`, the rest are merged by hand (`--show FILE`), then `--done`. Bump `tools/` on its own, at phase starts, not mid hand pass.
+
+   Without GitHub: `git clone --recurse-submodules` this repo, `rm -rf .git && git init`, `rm -rf tools && git submodule add https://github.com/NielsonZoltan/kicad-design-automation tools`, then `template_diff.py init --commit <template sha>`.
+
 2. **Keep it off OneDrive/Dropbox.** Sync clients fight with KiCad lock files and `.git`. OneDrive holds datasheets and released outputs only.
 3. **Fill in the project header** in `CHECKLIST.md` (name, owner, decision prefix, target fab/assembly, operating ambient) and in `CLAUDE.md` (the same facts, for the agent).
 4. **Create each board** with `python tools/new_board.py <folder> --name "<Board name>" --prefix XX` (a fresh KiCad project, lib tables, and the doc templates named for the board). `hardware/BOARD/` is the skeleton it copies; leave it in place. Nothing requirement-specific (design rules, stack-up, parts) is pre-set: those come from the scope in Phase 1.
