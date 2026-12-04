@@ -153,3 +153,18 @@ layers = 4
 # skip_bga = false
 # exempt = []                    # [["VICTIM", "AGGRESSOR"], ...] pairs accepted (record who and when in a comment)
 # source = "Layout Guide section / datasheet citation for the numbers"
+
+# ---- Final schematic label pass (tools/label_style.py). Group names power / ground / usb / uart / eeprom_clock /
+# ---- led_ctrl take the convention colours; any other group needs color = [r, g, b]. Shapes: direction from from_ref.
+# [schematic.labels]
+# from_ref = "U1"                 # default [board] main_ref
+# input = ["RXD", "RESET"]
+# output = ["TXD"]
+# bidirectional = ["USB_DP", "USB_DN"]
+# [[schematic.labels.groups]]
+# name = "power"
+# nets = ['VBUS.*', '\+3V3.*']
+# key = "Power: VBUS, +3V3"
+# [[schematic.labels.groups]]
+# name = "ground"
+# nets = ["GND"]
