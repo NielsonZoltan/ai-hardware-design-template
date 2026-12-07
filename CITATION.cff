@@ -6,6 +6,6 @@ type: software
 authors:
   - name: "Nielson Zoltan"
 repository-code: "https://github.com/NielsonZoltan/ai-hardware-design-template"
-license: [CC-BY-4.0, MIT]
+license: [CC-BY-4.0, GPL-3.0-or-later]
 keywords: [hardware-design, pcb-design, kicad, ai-agents, claude-code, design-process, electronics, checklist]
 date-released: "2026-12-02"

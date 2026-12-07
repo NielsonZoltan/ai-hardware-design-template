@@ -70,4 +70,4 @@ The tools (now [kicad-design-automation](https://github.com/NielsonZoltan/kicad-
 
 ## License
 
-Code (`sim/**/*.py`, everything executable) is under the [MIT License](LICENSE); the tools in `tools/` are their own MIT-licensed repo. Documentation (checklists, learnings, templates, reference docs) is under [CC BY 4.0](LICENSE-docs).
+Code (`sim/**/*.py`, everything executable) is under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later; versions published before 2026-12-07 were MIT); the tools in `tools/` are their own GPL-3.0-or-later repo. Documentation (checklists, learnings, templates, reference docs) is under [CC BY 4.0](LICENSE-docs).
