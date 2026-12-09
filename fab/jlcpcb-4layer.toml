@@ -7,12 +7,13 @@
 [profile]
 name = "JLCPCB 4-layer"
 layers = 4
-build = "1.6 mm FR-4, 1 oz outer / 0.5 oz inner (inner 0.5 oz is JLCPCB's default)"
-read = "2026-11-17"
+build = "1.6 mm FR-4, 1 oz outer / 0.5 oz inner (inner 0.5 oz is JLCPCB's default; 1 / 2 oz optional)"
+read = "2026-12-09"
 sources = ["https://jlcpcb.com/capabilities/pcb-capabilities (undated; footer (c) 2026; 'LDI equipment upgraded June 2025')"]
 
 [limits]
-track = 0.09                  # 1 oz multilayer track and space (3.5 mil); "3 mil acceptable in BGA fan-outs"
+track = 0.09                  # 1 oz multilayer track and space (3.5 mil); "3 mil acceptable in BGA fan-outs".
+                              # The page doesn't split inner / outer; no 0.5 oz row, so 0.5 oz inner uses this too
 space = 0.09
 pad_to_track = 0.10           # 0.09 locally at BGA pads
 smd_pad_to_pad = 0.15         # different nets
@@ -45,6 +46,13 @@ castellated_hole = 0.50
 castellated_hole_to_hole = 0.50
 castellated_hole_to_edge = 1.00
 castellated_board_min = "10 x 10 mm, >= 0.6 mm thick"
+
+[copper]
+outer_oz = [1, 2]             # "Multi-layer: 1 oz / 2 oz"
+inner_oz = [0.5, 1, 2]        # "Finished Inner Layer Copper: 0.5 oz / 1 oz / 2 oz"; 0.5 oz by default
+track_2oz = 0.15              # 2 oz multilayer track and space (6 mil)
+annular_pth_2oz = 0.254
+mask_web_2oz = 0.20
 
 [finish]
 options = ["HASL (leaded / lead-free)", "ENIG", "OSP"]

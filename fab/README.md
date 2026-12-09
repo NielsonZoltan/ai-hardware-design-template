@@ -6,7 +6,7 @@ the profile it builds on.
 
 | File | Process | Read |
 |---|---|---|
-| `jlcpcb-4layer.toml` | JLCPCB 4-layer FR-4, 1.6 mm, 1 oz / 0.5 oz | 2026-11-17 |
+| `jlcpcb-4layer.toml` | JLCPCB 4-layer FR-4, 1.6 mm, 1 oz / 0.5 oz (1 / 2 oz inner optional) | 2026-12-09 |
 | `jlcpcb-6layer.toml` | JLCPCB 6-layer FR-4, 1.6 mm, 1 oz / 0.5 oz (no separate JLCPCB table; differences listed) | 2026-11-23 |
 
 Rules:
