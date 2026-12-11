@@ -1,18 +1,21 @@
 # Agent rules for this repo
 
-<!-- Fill the Project section at Phase 0. Keep this file short; details live in CHECKLIST.md and LEARNINGS.md. -->
+<!-- Fill the Project section at Phase 0, and replace every <...> placeholder below with the literal value (board folder, doc file names) once the repo and its boards exist. Keep this file short; details live in CHECKLIST.md and LEARNINGS.md. -->
 
 ## Project
 - Name / boards: <...>
 - Decision prefix: `XX-` (series-wide: `<..>-`)
 - Owner who approves decisions: <...>
+- CUI: <none | yes: what may not leave the repo, and which Claude endpoint is allowed>
 - Tool versions: KiCad <..>, KiCad MCP server commit <..>, IDE <..>, target machines <tool + exact version>
-- Run board tools as: `python tools/<tool>.py --board hardware/<BOARD>` (PCB scripts: KiCad's Python, PCB editor closed)
+- Run board tools as: `python tools/<tool>.py --board hardware/<board folder>` (PCB scripts: KiCad's Python, PCB editor closed)
+- New board: `python tools/new_board.py <folder> --name "<Board>" --prefix XX`. Template updates since this repo was made: `python tools/template_diff.py`.
 
 ## Where things are
 - Phase checklist: `CHECKLIST.md`. Lessons behind it: `LEARNINGS.md`.
-- Connectivity source of truth: `hardware/<BOARD>/docs/<BOARD> - Plaintext Schematic.md`.
-- Decisions and open items: `hardware/<BOARD>/docs/<BOARD> - Scope and Decisions.md`.
+- Connectivity source of truth: the board's Plaintext Schematic in `hardware/<board folder>/docs/` (write its literal path here when the board is created).
+- Decisions and open items: the board's Scope and Decisions doc in the same folder (literal path here too).
+- Fab limits: `fab/<profile>.toml`, picked in `board.toml [fab] profile`. Master copy: never edit per board; set the board's own rules with margin against it.
 - Machine / process state for handoffs: the `README.md` in that process's folder. Read it first; update it when the state changes.
 
 ## How to work
